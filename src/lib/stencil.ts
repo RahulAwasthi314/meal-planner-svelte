@@ -66,8 +66,9 @@ if (browser && typeof window !== 'undefined' && window.performance) {
 export async function registerRecipeComponents(): Promise<void> {
   if (!browser || registered) return;
   registered = true;
-  const { defineCustomElements } = await import('stencil-component-lib-rahulawasthi314/loader');
-  defineCustomElements();
+  await import('stencil-component-lib-rahulawasthi314/dist/components/recipe-card.js');
+  await import('stencil-component-lib-rahulawasthi314/dist/components/recipe-search-bar.js');
+  await import('stencil-component-lib-rahulawasthi314/dist/components/recipe-tag.js');
 
   // Inject shadow DOM styles into recipe-search-bar so search bar is on top and dropdowns are below
   if (typeof document !== 'undefined') {
