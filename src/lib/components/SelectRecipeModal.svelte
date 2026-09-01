@@ -89,7 +89,7 @@
         {#each $myRecipes as item (item.id)}
           <button type="button" class="recipe-item" onclick={() => pick(item)}>
             {#if item.image}
-              <img src={item.image} alt={item.title} class="thumb" />
+              <img src={item.image} alt={item.title} class="thumb" loading="eager" />
             {:else}
               <div class="thumb-ph">🍳</div>
             {/if}
@@ -109,7 +109,7 @@
         {#each recipes as item (item.id)}
           <button type="button" class="recipe-item" onclick={() => pick(item)}>
             {#if item.image}
-              <img src={item.image} alt={item.title} class="thumb" />
+              <img src={item.image} alt={item.title} class="thumb" loading="eager" />
             {:else}
               <div class="thumb-ph">🍽️</div>
             {/if}

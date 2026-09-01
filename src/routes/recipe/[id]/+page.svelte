@@ -53,7 +53,7 @@
   <article class="detail">
     <div class="media">
       {#if recipe.image}
-        <img src={recipe.image} alt={recipe.title} />
+        <img src={recipe.image} alt={recipe.title} loading="eager" />
       {:else}
         <div class="ph">🍽️</div>
       {/if}

@@ -57,7 +57,7 @@
               >×</button>
             </div>
             {#if entry.recipe.image}
-              <img src={entry.recipe.image} alt={entry.recipe.title} class="meal-thumb" />
+              <img src={entry.recipe.image} alt={entry.recipe.title} class="meal-thumb" loading="eager" />
             {/if}
             <select
               class="move"
