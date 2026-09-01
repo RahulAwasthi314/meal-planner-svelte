@@ -33,7 +33,16 @@
   };
 </script>
 
-<recipe-card bind:this={el} use:customEvents={handlers}>
+<recipe-card
+  bind:this={el}
+  recipe-id={recipe.id}
+  recipe-title={recipe.title}
+  image={recipe.image}
+  category={recipe.category ?? ''}
+  area={recipe.area ?? ''}
+  favorite={favorite}
+  use:customEvents={handlers}
+>
   {#if actions}
     <div slot="actions">
       {@render actions()}

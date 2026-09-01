@@ -98,8 +98,20 @@ export async function getRecipe(id: string, fetchFn?: typeof fetch): Promise<Rec
   return meal ? toRecipe(meal) : null;
 }
 
-/** Fetch a set of random recipes for the landing page. */
+/** Fetch a set of recipes for the landing page. */
 export async function getRandomRecipes(count = 8, fetchFn?: typeof fetch): Promise<RecipeSummary[]> {
+  try {
+    const data = await getJson<MealsResponse>(`${BASE}/search.php?s=`, fetchFn);
+    const meals = data.meals ?? [];
+    if (meals.length > 0) {
+      // Shuffle slightly and return count items
+      const shuffled = [...meals].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, count).map(toSummary);
+    }
+  } catch {
+    // Fall back to random.php calls if search fails
+  }
+
   const results = await Promise.all(
     Array.from({ length: count }, () =>
       getJson<MealsResponse>(`${BASE}/random.php`, fetchFn).then((d) => d.meals?.[0])
